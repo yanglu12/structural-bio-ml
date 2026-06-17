@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.env
+.venv/
+venv/
+*.egg
+
+# Run outputs
+data/results/
+*.pdbqt
+*.log
+
+# Model caches
+.cache/
+models/
+~/.cache/huggingface/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

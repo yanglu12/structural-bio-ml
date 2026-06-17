@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "structural-bio-ml"
+version = "0.1.0"
+description = "Unified RNA secondary structure and protein fold-and-dock showcase pipeline"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Structural Bio ML" }]
+dependencies = [
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "biopython>=1.81",
+]
+
+[project.optional-dependencies]
+rna = [
+    "ViennaRNA>=2.6",
+    "arnie>=0.1",
+    "forgi>=2.2",
+]
+protein = [
+    "torch>=2.0",
+    "transformers>=4.36",
+    "accelerate>=0.25",
+]
+dock = [
+    "meeko>=0.5",
+    "rdkit>=2023.9",
+]
+dev = [
+    "pytest>=7.4",
+    "pyyaml>=6.0",
+]
+all = [
+    "structural-bio-ml[rna,protein,dock,dev]",
+]
+
+[project.scripts]
+sbml = "structural_bio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

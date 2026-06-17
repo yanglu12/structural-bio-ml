@@ -1,0 +1,35 @@
+# Benchmark pipeline job config — used by sbml pipeline run and HPC/cloud scripts
+job_name: structural-bio-benchmark
+output_root: data/results
+
+# RNA secondary structure
+run_rna: true
+rna_fasta: examples/rna/guanine_riboswitch.fasta
+rna_reference: examples/rna/reference.db
+rna_methods:
+  - vienna
+  - eternafold
+  - mxfold2
+rna_out: data/results/rna
+
+# Protein folding
+run_protein: true
+protein_fasta: examples/protein/demo_enzyme.fasta
+protein_reference_pdb: examples/protein/1crn.pdb
+protein_method: esmfold
+protein_cpu_only: false
+protein_out: data/results/protein
+
+# Docking (empty dock_receptor => use folded PDB or reference)
+run_dock: true
+dock_receptor: ""
+dock_ligand: examples/docking/ligand.sdf
+dock_center: [10.0, 25.0, 20.0]
+dock_size: [18.0, 18.0, 18.0]
+dock_exhaustiveness: 8
+dock_out: data/results/dock
+
+# Final report
+run_report: true
+report_out: data/results/benchmark_report.json
+plot_out: data/results/benchmark_dashboard.png

@@ -1,0 +1,17 @@
+name: sbml-rna
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - viennarna>=2.6
+  - eternafold
+  - rnastructure
+  - numpy
+  - matplotlib
+  - biopython
+  - forgi
+  - pip
+  - pip:
+    - arnie
+    - -e "..[rna,dev]"

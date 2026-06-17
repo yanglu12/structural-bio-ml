@@ -1,0 +1,21 @@
+# Optional GPU-heavy tools — install in cloud GPU environment (Colab, Kaggle, Linux GPU box)
+name: sbml-gpu
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pip
+  - cuda-toolkit  # omit on CPU-only hosts
+  - pip:
+    - "colabfold[alphafold-minus-jax]>=1.5"
+    - mxfold2
+    - torch
+    - transformers
+    - accelerate
+    - meeko
+    - rdkit
+    - -e "..[all]"
+
+# DiffDock: prefer Docker — docker pull rbgcsail/diffdock
+# trRosettaRNA2: clone https://github.com/YangLab-SDU/trRosettaRNA2 and use its environment.yml

@@ -1,0 +1,14 @@
+name: structural-bio-ml
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - matplotlib
+  - biopython
+  - forgi
+  - pip:
+    - -e ".[rna,dev]"
